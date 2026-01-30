@@ -1,0 +1,87 @@
+{
+  // ==========================================================================
+  // MYOB MCP Server - Wrangler Configuration
+  // ==========================================================================
+  //
+  // MULTI-TENANT ARCHITECTURE:
+  // This server supports multiple tenants. Credentials are passed via request
+  // headers, NOT stored as wrangler secrets. This allows a single deployment
+  // to serve multiple customers.
+  //
+  // MYOB Authentication:
+  // - X-MYOB-Access-Token: OAuth 2.0 access token (required)
+  // - X-MYOB-API-Key: MYOB API key (required)
+  // - X-MYOB-Company-File-ID: Company file GUID (required for most operations)
+  // - X-MYOB-Company-File-Username: Company file username (optional)
+  // - X-MYOB-Company-File-Password: Company file password (optional)
+  // ==========================================================================
+
+  "name": "primrose-mcp-myob",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // ==========================================================================
+  // Environment Variables (server-wide configuration, not per-tenant)
+  // ==========================================================================
+  "vars": {
+    "CHARACTER_LIMIT": "50000",
+    "DEFAULT_PAGE_SIZE": "20",
+    "MAX_PAGE_SIZE": "100"
+  },
+
+  // ==========================================================================
+  // Multi-Tenant Authentication (via Request Headers)
+  // ==========================================================================
+  //
+  // Required Headers:
+  //   X-MYOB-Access-Token: OAuth 2.0 access token
+  //   X-MYOB-API-Key: Your MYOB API key
+  //   X-MYOB-Company-File-ID: Company file GUID
+  //
+  // Optional Headers:
+  //   X-MYOB-Company-File-Username: Username for company file access
+  //   X-MYOB-Company-File-Password: Password for company file access
+
+  // ==========================================================================
+  // KV Namespace (uncomment for OAuth token storage)
+  // ==========================================================================
+  // Create: npx wrangler kv namespace create "OAUTH_KV"
+  //
+  // "kv_namespaces": [
+  //   {
+  //     "binding": "OAUTH_KV",
+  //     "id": "<YOUR_KV_NAMESPACE_ID>"
+  //   }
+  // ],
+
+  // ==========================================================================
+  // Durable Objects (uncomment for stateful sessions)
+  // ==========================================================================
+  // "durable_objects": {
+  //   "bindings": [
+  //     {
+  //       "name": "MCP_SESSIONS",
+  //       "class_name": "McpSessionDO"
+  //     }
+  //   ]
+  // },
+  // "migrations": [
+  //   {
+  //     "tag": "v1",
+  //     "new_classes": ["McpSessionDO"]
+  //   }
+  // ],
+
+  // ==========================================================================
+  // Development
+  // ==========================================================================
+  "dev": {
+    "port": 8787,
+    "local_protocol": "http"
+  },
+
+  "observability": {
+    "enabled": true
+  }
+}
